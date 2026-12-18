@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scoundrel - Health &amp; Dungeon Tracker</title>
+  <link rel="icon" type="image/png" href="icons/scoundrel_tracker_logo.png" />
+  <link rel="apple-touch-icon" href="icons/scoundrel_tracker_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="scoundrel.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img src="icons/scoundrel_tracker_logo.png" alt="Scoundrel" class="brand-logo" />
+      <div>
+        <h1>Scoundrel Tracker</h1>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a href="index.html" class="btn btn-ghost">← Home</a>
+      <button type="button" class="btn btn-ghost" id="btn-reset-game" title="Start a new 44-card dungeon run">
+        ↺ New Run
+      </button>
+      <button type="button" class="btn btn-primary" id="btn-open-help">
+        ? Rules &amp; Help
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Dungeon & Flee Bar -->
+    <section class="card-panel dungeon-bar" aria-label="Dungeon and Flee Status">
+      <div class="dungeon-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Cards Remaining</span>
+          <span class="stat-value" id="remaining-cards-val">44 / 44</span>
+          <span class="stat-sub">Dungeon deck</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Current Room</span>
+          <span class="stat-value" id="room-number-val">Room 1</span>
+          <span class="stat-sub" id="flee-status-text">Flee available</span>
+        </div>
+      </div>
+      <div class="dungeon-actions">
+        <button type="button" class="btn btn-flee" id="btn-flee-room">
+          Flee Room (Return 4 Cards)
+        </button>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <!-- Left: Health Tracker & Per-Card Room Queue -->
+      <section class="card-panel health-panel" aria-label="Health and Room Effects Tracker">
+        <div class="panel-header">
+          <h2>Health &amp; Current Room</h2>
+          <span class="hint" id="projected-hp-badge">Projected: 20 HP</span>
+        </div>
+
+        <div class="health-summary">
+          <div class="health-top-row">
+            <div class="tracker-value-row">
+              <span class="tracker-value" id="hp-value">20</span>
+              <span class="tracker-max">/ 20 HP</span>
+            </div>
+            <span class="net-badge" id="room-net-badge">Room Net: 0 HP</span>
+          </div>
+          <div class="hp-bar-track" aria-hidden="true">
+            <div class="hp-bar-fill" id="hp-bar-fill" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <!-- Stepper Inputs for Damage & Potion -->
+        <div class="card-entry-box">
+          <div class="stepper-input-group">
+            <div class="stepper-row">
+              <div class="stepper-label-val">
+                <span class="tracker-label">Damage</span>
+                <span class="draft-val dmg" id="dmg-draft-val">-5</span>
+              </div>
+              <div class="stepper-btns">
+                <button type="button" class="btn btn-step" data-dmg-step="-5">-5</button>
+                <button type="button" class="btn btn-step" data-dmg-step="-1">-1</button>
+                <button type="button" class="btn btn-step" data-dmg-step="1">+1</button>
+                <button type="button" class="btn btn-step" data-dmg-step="5">+5</button>
+                <button type="button" class="btn btn-danger btn-add" id="btn-add-damage">Add</button>
+              </div>
+            </div>
+
+            <div class="stepper-row">
+              <div class="stepper-label-val">
+                <span class="tracker-label">Potion</span>
+                <span class="draft-val heal" id="potion-draft-val">+5</span>
+              </div>
+              <div class="stepper-btns">
+                <button type="button" class="btn btn-step" data-potion-step="-5">-5</button>
+                <button type="button" class="btn btn-step" data-potion-step="-1">-1</button>
+                <button type="button" class="btn btn-step" data-potion-step="1">+1</button>
+                <button type="button" class="btn btn-step" data-potion-step="5">+5</button>
+                <button type="button" class="btn btn-heal btn-add" id="btn-add-potion">Add</button>
+              </div>
+            </div>
+
+            <div class="stepper-row weapon-input-row disabled" id="weapon-input-row">
+              <div class="stepper-label-val">
+                <span class="tracker-label">Weapon ♦</span>
+                <span class="draft-val" id="weapon-draft-val">5</span>
+              </div>
+              <div class="stepper-btns">
+                <button type="button" class="btn btn-step" data-weapon-step="-5">-5</button>
+                <button type="button" class="btn btn-step" data-weapon-step="-1">-1</button>
+                <button type="button" class="btn btn-step" data-weapon-step="1">+1</button>
+                <button type="button" class="btn btn-step" data-weapon-step="5">+5</button>
+                <button type="button" class="btn btn-primary btn-add" id="btn-equip-weapon">Equip</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Queued Room Effects -->
+          <div class="room-queue-wrap">
+            <div class="queue-header">
+              <span class="tracker-label" id="queue-count-label">Current Room Queue (0 / 3 cards)</span>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-clear-queue">Clear Queue</button>
+            </div>
+            <ul class="room-queue-list" id="room-queue-list">
+              <li class="queue-empty">No card effects logged yet for this room.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="room-commit-row">
+          <button type="button" class="btn btn-primary btn-next-room" id="btn-next-room" disabled>
+            Add 3 Cards to Proceed (0 / 3)
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Optional Weapon & Quick Rules -->
+      <section class="card-panel side-panel" aria-label="Optional Weapon Tracker and Quick Rules">
+        <div class="panel-header">
+          <h2>Weapon &amp; Durability <span class="optional-tag">(Optional)</span></h2>
+          <button type="button" class="btn btn-toggle btn-xs" id="btn-track-weapon" aria-pressed="false">
+            Track Weapon: Off
+          </button>
+        </div>
+
+        <div class="weapon-section disabled" id="weapon-section">
+          <div class="weapon-grid">
+            <div class="weapon-box">
+              <span class="tracker-label">Equipped (♦)</span>
+              <div class="weapon-val-row">
+                <span class="weapon-val" id="weapon-val">None</span>
+              </div>
+            </div>
+
+            <div class="weapon-box">
+              <span class="tracker-label">Durability Cap</span>
+              <div class="weapon-val-row">
+                <span class="weapon-val" id="durability-val">Any</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-rules-box">
+          <h3>Quick Reference</h3>
+          <ul>
+            <li><strong>44-Card Deck:</strong> Remove Jokers, Red Face Cards, and Red Aces.</li>
+            <li><strong>Room (4 Cards):</strong> Resolve <strong>3 cards</strong> (leave 1 for next room) or
+              <strong>Flee</strong>.</li>
+            <li><strong>Fleeing:</strong> Put all 4 cards on bottom of deck. Cannot flee twice in a row.</li>
+            <li><strong>Potions (♥):</strong> Max <strong>20 HP</strong>. Only <strong>1 potion</strong> works per room.
+            </li>
+            <li><strong>Weapons (♦):</strong> Takes <strong>(Monster - Weapon)</strong> dmg. Can only slay monsters &le;
+              last monster slain with it.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Help & Full Rules Modal -->
+  <div class="modal-backdrop hidden" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="help-modal-title">Scoundrel - Complete Rules</h2>
+        <button type="button" class="btn btn-ghost" id="btn-close-help" aria-label="Close rules">✕ Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="video-callout">
+          <div>
+            <strong>Tutorials &amp; Official Guide</strong>
+            <p>Watch the video tutorial or read the official Scoundrel rules PDF.</p>
+          </div>
+          <div class="callout-actions">
+            <a href="https://www.youtube.com/watch?v=Gt2tYzM93h4" target="_blank" rel="noopener noreferrer"
+              class="btn btn-primary">
+              Watch Video Tutorial
+            </a>
+            <a href="http://stfj.net/art/2011/Scoundrel.pdf" target="_blank" rel="noopener noreferrer"
+              class="btn btn-gold">
+              Official Rules PDF
+            </a>
+          </div>
+        </div>
+
+        <section class="rule-section">
+          <h3>1. Setup (44-Card Dungeon)</h3>
+          <ul>
+            <li>Remove all <strong>Jokers</strong>, <strong>Red Face Cards</strong> (J, Q, K of ♥ and ♦), and
+              <strong>Red Aces</strong> (A♥, A♦) from a standard 52-card deck.</li>
+            <li>Shuffle the remaining <strong>44 cards</strong> face down to form the <strong>Dungeon Deck</strong>.
+            </li>
+            <li>Start with <strong>20 Health</strong> (20 is also your maximum Health).</li>
+          </ul>
+        </section>
+
+        <section class="rule-section">
+          <h3>2. Card Types</h3>
+          <ul>
+            <li><strong>Monsters (♠ &amp; ♣):</strong> 2-10 = face value, Jack = 11, Queen = 12, King = 13, Ace = 14.
+            </li>
+            <li><strong>Weapons (♦ 2-10):</strong> Equip face up in front of you. Replaces any previously equipped
+              weapon (discard the old weapon and any monsters stacked on it).</li>
+            <li><strong>Health Potions (♥ 2-10):</strong> Restore Health equal to the card's value, up to <strong>20
+                HP</strong>. Only <strong>1 potion per room</strong> has any effect; extra potions in the same room are
+              discarded with no heal.</li>
+          </ul>
+        </section>
+
+        <section class="rule-section">
+          <h3>3. Rooms &amp; Fleeing</h3>
+          <ol>
+            <li>Draw cards from the Dungeon Deck until <strong>4 cards</strong> are face up in the
+              <strong>Room</strong>.</li>
+            <li><strong>Flee (Optional):</strong> You may scoop up all 4 cards and place them on the
+              <strong>bottom</strong> of the Dungeon Deck in any order. You <strong>cannot flee two rooms in a
+                row</strong>.</li>
+            <li><strong>Face the Room:</strong> If you do not flee, choose and resolve <strong>3 of the 4 cards</strong>
+              in any order, then leave the 4th card face up to carry into the next room.</li>
+          </ol>
+        </section>
+
+        <section class="rule-section">
+          <h3>4. Fighting Monsters &amp; Weapon Durability</h3>
+          <ul>
+            <li><strong>Barehanded:</strong> Take full Monster value as damage.</li>
+            <li><strong>With Equipped Weapon:</strong> Take <code>max(0, Monster value - Weapon value)</code> damage.
+              Place the defeated Monster on top of your weapon.</li>
+            <li><strong>Weapon Durability Rule:</strong> Once your weapon defeats a monster of value <strong>M</strong>,
+              it can only be used against future monsters with value <strong>&le; M</strong>. Against any stronger
+              monster, you must fight barehanded (or equip a new weapon).</li>
+          </ul>
+        </section>
+
+        <section class="rule-section">
+          <h3>5. Winning, Losing &amp; Scoring</h3>
+          <ul>
+            <li><strong>Winning:</strong> Clear the entire Dungeon Deck without your Health reaching 0.
+              <br /><em>Score:</em> Your <strong>remaining Health</strong>. If your Health is <strong>20</strong> and
+              the very last card you resolved was a <strong>Health Potion</strong>, add that potion's value to 20.
+            </li>
+            <li><strong>Losing:</strong> Your Health drops to <strong>0 or below</strong>.
+              <br /><em>Score:</em> Subtract the <strong>sum of all remaining Monster values</strong> left in the
+              Dungeon Deck and current Room from 0 (a negative score).
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory Modal -->
+  <div class="modal-backdrop hidden" id="win-modal" role="dialog" aria-modal="true" aria-labelledby="win-modal-title">
+    <div class="modal-content result-modal-content">
+      <div class="result-body">
+        <h2 id="win-modal-title">Dungeon Cleared!</h2>
+        <p class="result-subtitle" id="win-summary">You survived the dungeon with 20 HP.</p>
+        <div class="score-rules-box">
+          <strong>How to Calculate Your Winning Score:</strong>
+          <ul>
+            <li>Your score equals your <strong>remaining Health</strong> (<span id="win-hp-inline">20</span>).</li>
+            <li><strong>Bonus:</strong> If your Health is <strong>20</strong> and the very last card you resolved was a
+              <strong>Health Potion</strong>, add that potion's value to 20.</li>
+          </ul>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-gold" id="btn-win-new-game">↺ New Run</button>
+          <button type="button" class="btn btn-ghost" id="btn-win-close">View Board</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div class="modal-backdrop hidden" id="lose-modal" role="dialog" aria-modal="true" aria-labelledby="lose-modal-title">
+    <div class="modal-content result-modal-content lose-modal">
+      <div class="result-body">
+        <h2 id="lose-modal-title">You Perished</h2>
+        <p class="result-subtitle" id="lose-summary">Your Health fell to 0.</p>
+        <div class="score-rules-box">
+          <strong>How to Calculate Your Losing Score:</strong>
+          <ul>
+            <li>Your score is <strong>negative</strong>: add up the values of <strong>all Monsters remaining</strong> in
+              the Dungeon Deck and current Room, then make that total negative (<code>-Total</code>).</li>
+            <li><em>Cards remaining in tracker:</em> <strong id="lose-cards-inline">0</strong></li>
+          </ul>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-danger" id="btn-lose-new-game">↺ Try Again</button>
+          <button type="button" class="btn btn-ghost" id="btn-lose-close">View Board</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="scoundrel.js"></script>
+</body>
+
+</html>

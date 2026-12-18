@@ -208,8 +208,8 @@
 
     btnJesterToggle.setAttribute("aria-pressed", String(enemy.immunityCancelled));
     btnJesterToggle.textContent = enemy.immunityCancelled
-      ? "🃏 Joker: Active"
-      : "🃏 Joker: Activate";
+      ? "Joker: Active"
+      : "Joker: Activate";
 
     // Health
     hpValueEl.textContent = enemy.hp;

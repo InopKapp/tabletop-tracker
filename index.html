@@ -4,465 +4,275 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Regicide - Royalty &amp; Suit Tracker</title>
-  <link rel="icon" type="image/png" href="board-games-tracker-logo.png" />
-  <link rel="apple-touch-icon" href="board-games-tracker.onrender.com-svg_-1024.png" />
+  <title>Tabletop Tracker</title>
+  <link rel="icon" type="image/png" href="icons/home_logo.png" />
+  <link rel="apple-touch-icon" href="icons/home_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --bg: #171311;
+      --surface: rgba(31, 25, 22, 0.92);
+      --surface-2: rgba(43, 35, 30, 0.94);
+      --border: #4a3b30;
+      --text: #f5ede0;
+      --muted: #b5a590;
+      --gold: #d4af37;
+      --crimson: #b91c1c;
+      --crimson-bright: #e05252;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 60% at 50% 100%, rgba(155, 45, 45, 0.13) 0%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M24 0L48 24L24 48L0 24Z' fill='none' stroke='%23d4af37' stroke-opacity='0.045' stroke-width='1'/%3E%3Ccircle cx='24' cy='24' r='2' fill='%23d4af37' fill-opacity='0.035'/%3E%3C/svg%3E");
+      background-attachment: fixed;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+    }
+
+    .hub-wrap {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .hub-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .hub-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      object-fit: cover;
+    }
+
+    .hub-header h1 {
+      margin: 0;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+
+    .hub-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 520px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .game-card {
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(212, 175, 55, 0.12);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .game-card.regicide:hover {
+      border-color: var(--gold);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 175, 55, 0.3);
+    }
+
+    .game-card.scoundrel {
+      background: rgba(22, 10, 12, 0.94);
+      border-color: #4a1d24;
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(224, 82, 82, 0.14);
+    }
+
+    .game-card.scoundrel:hover {
+      border-color: var(--crimson-bright);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(224, 82, 82, 0.3);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .card-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .scoundrel .card-icon {
+      background: rgba(38, 14, 18, 0.95);
+      border-color: rgba(224, 82, 82, 0.4);
+      color: var(--crimson-bright);
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .scoundrel .card-tag {
+      background: rgba(185, 28, 28, 0.2);
+      color: #fca5a5;
+      border-color: rgba(224, 82, 82, 0.35);
+    }
+
+    .game-card h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: 0.03em;
+    }
+
+    .regicide h2 {
+      font-family: "Cinzel", Georgia, serif;
+      color: var(--gold);
+    }
+
+    .scoundrel h2 {
+      font-family: "Almendra", Georgia, serif;
+      font-size: 1.6rem;
+      color: #fca5a5;
+    }
+
+    .game-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+    }
+
+    .regicide .card-cta {
+      color: var(--gold);
+    }
+
+    .scoundrel .card-cta {
+      color: var(--crimson-bright);
+    }
+
+    @media (max-width: 720px) {
+      .games-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <header class="topbar">
-    <div class="topbar-brand">
-      <span class="brand-crown" aria-hidden="true">♛</span>
-      <div>
-        <h1>Regicide Tracker</h1>
-        <p class="subtitle" id="castle-progress">Castle: 0 / 12 Defeated</p>
-      </div>
-    </div>
-    <div class="topbar-actions">
-      <button type="button" class="btn btn-ghost" id="btn-reset-game" title="Reset all 12 royalty cards">
-        ↺ New Game
-      </button>
-      <button type="button" class="btn btn-primary" id="btn-open-help">
-        ? Rules &amp; Help
-      </button>
-    </div>
-  </header>
+  <main class="hub-wrap">
+    <header class="hub-header">
+      <h1>Tabletop Tracker</h1>
+      <p>Clean, tabletop-ready companions for classic solo and cooperative card games.</p>
+    </header>
 
-  <main class="container">
-    <!-- Castle Roster: All 12 Royalty Cards -->
-    <section class="card-panel roster-panel" aria-label="Castle Deck Royalty">
-      <div class="panel-header">
-        <h2>Castle Deck (12 Royalty)</h2>
-        <span class="hint">Defeat in order: Jacks → Queens → Kings</span>
-      </div>
-      <div class="roster-grid" id="royalty-roster">
-        <!-- Populated by app.js -->
-      </div>
+    <section class="games-grid" aria-label="Available Game Trackers">
+      <a href="regicide.html" class="game-card regicide">
+        <div class="card-top">
+          <div class="card-icon">
+            <img src="icons/regicide_tracker_logo.png" alt="Regicide" class="card-icon-img" />
+          </div>
+          <span class="card-tag">1-4 Players · Co-op</span>
+        </div>
+        <h2>Regicide</h2>
+        <p>
+          Track all 12 Castle Royalty cards (Jacks, Queens, Kings), Health, Spades Shields, Joker immunity cancels,
+          and suit resolution order.
+        </p>
+        <span class="card-cta">Open Regicide Tracker →</span>
+      </a>
+
+      <a href="scoundrel.html" class="game-card scoundrel">
+        <div class="card-top">
+          <div class="card-icon">
+            <img src="icons/scoundrel_tracker_logo.png" alt="Scoundrel" class="card-icon-img" />
+          </div>
+          <span class="card-tag">1 Player · Rogue-like</span>
+        </div>
+        <h2>Scoundrel</h2>
+        <p>
+          Track your 20 HP, room-by-room damage &amp; potion queue, flee cooldown, remaining dungeon cards, and optional
+          weapon durability.
+        </p>
+        <span class="card-cta">Open Scoundrel Tracker →</span>
+      </a>
     </section>
-
-    <div class="main-grid">
-      <!-- Active Enemy Health & Attack Tracker -->
-      <section class="card-panel enemy-panel" aria-label="Active Enemy Tracker">
-        <div class="enemy-header">
-          <div class="enemy-identity">
-            <span class="enemy-suit-badge" id="enemy-suit-badge">♠</span>
-            <div>
-              <h2 id="enemy-title">Jack of Spades</h2>
-              <p class="enemy-meta" id="enemy-meta">Base: 20 HP · 10 ATK · Immune to Spades (♠)</p>
-            </div>
-          </div>
-          <div class="enemy-toggles">
-            <button type="button" class="btn btn-toggle btn-sm" id="btn-jester-toggle" aria-pressed="false"
-              title="Playing a Joker (2–4 players) cancels this enemy's suit immunity">
-              🃏 Joker: Activate
-            </button>
-            <div class="enemy-kill-actions">
-              <button type="button" class="btn btn-ghost btn-sm" id="btn-mark-overkill">
-                Overkill (&lt;0)
-              </button>
-              <button type="button" class="btn btn-gold btn-sm" id="btn-mark-exact">
-                Exact Kill (0)
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Defeat Alert Banner -->
-        <div class="defeat-banner hidden" id="defeat-banner" role="status">
-          <div class="defeat-banner-text">
-            <strong id="defeat-banner-title">Enemy Defeated!</strong>
-            <span id="defeat-banner-desc"></span>
-          </div>
-          <button type="button" class="btn btn-gold" id="btn-confirm-defeat">
-            Mark Defeated &amp; Next →
-          </button>
-        </div>
-
-        <!-- Health & Attack Trackers -->
-        <div class="trackers-row">
-          <!-- Health Tracker -->
-          <div class="tracker-box health-box">
-            <div class="tracker-label-row">
-              <span class="tracker-label">Health</span>
-              <span class="tracker-sub" id="hp-status-tag">Alive</span>
-            </div>
-            <div class="tracker-value-row">
-              <span class="tracker-value" id="hp-value">20</span>
-              <span class="tracker-max" id="hp-max">/ 20</span>
-            </div>
-            <div class="hp-bar-track" aria-hidden="true">
-              <div class="hp-bar-fill" id="hp-bar-fill" style="width: 100%"></div>
-            </div>
-            <div class="stepper-controls">
-              <button type="button" class="btn btn-step btn-dmg" data-hp-delta="-10">-10</button>
-              <button type="button" class="btn btn-step btn-dmg" data-hp-delta="-5">-5</button>
-              <button type="button" class="btn btn-step btn-dmg" data-hp-delta="-1">-1</button>
-              <button type="button" class="btn btn-step btn-heal" data-hp-delta="1">+1</button>
-              <button type="button" class="btn btn-step btn-ghost" id="btn-reset-hp" title="Reset HP to max">↺</button>
-            </div>
-
-            <!-- Quick Attack Calculator -->
-            <form class="attack-calc" id="attack-calc-form">
-              <label for="attack-input" class="sr-only">Card attack value</label>
-              <input type="number" id="attack-input" min="0" max="40" placeholder="DMG" inputmode="numeric" />
-              <label class="clubs-check" id="clubs-check-label" title="Double damage with Clubs (♣)">
-                <input type="checkbox" id="clubs-double-check" />
-                <span>♣ ×2</span>
-              </label>
-              <button type="submit" class="btn btn-danger">Deal DMG</button>
-            </form>
-          </div>
-
-          <!-- Attack & Shield Tracker -->
-          <div class="tracker-box attack-box">
-            <div class="tracker-label-row">
-              <span class="tracker-label">Effective Attack</span>
-              <span class="tracker-sub" id="shield-summary">Base 10 − 0 ♠ Shield</span>
-            </div>
-            <div class="tracker-value-row">
-              <span class="tracker-value" id="atk-value">10</span>
-              <span class="tracker-max" id="atk-base">/ 10 base</span>
-            </div>
-            <p class="attack-hint">
-              Discard cards totaling at least <strong id="atk-needed">10</strong> in Step 4 (unless enemy is defeated).
-            </p>
-            <div class="shield-header">
-              <span class="shield-title">Shield</span>
-              <span class="shield-sub">Reduce enemy attacks</span>
-            </div>
-            <div class="stepper-controls">
-              <button type="button" class="btn btn-step btn-shield" data-shield-delta="10">-10 ♠</button>
-              <button type="button" class="btn btn-step btn-shield" data-shield-delta="5">-5 ♠</button>
-              <button type="button" class="btn btn-step btn-shield" data-shield-delta="1">-1 ♠</button>
-              <button type="button" class="btn btn-step btn-ghost" data-shield-delta="-1">+1</button>
-              <button type="button" class="btn btn-step btn-ghost" id="btn-reset-shields"
-                title="Reset Spades shields to 0">↺</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Suit Order & Suit Powers -->
-      <section class="card-panel suits-panel" aria-label="Suit Order and Suit Powers">
-        <div class="panel-header">
-          <h2>Suit Order &amp; Powers</h2>
-          <span class="hint">Power = total attack value played (X)</span>
-        </div>
-        <ol class="suit-order-list" id="suit-order-list">
-          <li class="suit-item" data-suit="H">
-            <div class="suit-rank">1</div>
-            <div class="suit-icon suit-red">♥</div>
-            <div class="suit-info">
-              <div class="suit-title-row">
-                <strong>Hearts - Heal</strong>
-                <span class="immunity-pill hidden" id="immune-H">IMMUNE</span>
-              </div>
-              <p>Shuffle <strong>X</strong> random cards from the Discard Pile face down onto the
-                <strong>bottom</strong> of the Tavern Deck. <em>Always resolve before Diamonds!</em>
-              </p>
-            </div>
-          </li>
-          <li class="suit-item" data-suit="D">
-            <div class="suit-rank">2</div>
-            <div class="suit-icon suit-red">♦</div>
-            <div class="suit-info">
-              <div class="suit-title-row">
-                <strong>Diamonds - Draw</strong>
-                <span class="immunity-pill hidden" id="immune-D">IMMUNE</span>
-              </div>
-              <p>Starting with you and going clockwise, players draw 1 card each until <strong>X</strong> cards are
-                drawn, hands are full, or the deck is empty.</p>
-            </div>
-          </li>
-          <li class="suit-item" data-suit="C">
-            <div class="suit-rank">3</div>
-            <div class="suit-icon suit-dark">♣</div>
-            <div class="suit-info">
-              <div class="suit-title-row">
-                <strong>Clubs - Double Damage</strong>
-                <span class="immunity-pill hidden" id="immune-C">IMMUNE</span>
-              </div>
-              <p>Total damage dealt to the enemy in Step 3 is <strong>doubled (2×)</strong>.</p>
-            </div>
-          </li>
-          <li class="suit-item" data-suit="S">
-            <div class="suit-rank">4</div>
-            <div class="suit-icon suit-dark">♠</div>
-            <div class="suit-info">
-              <div class="suit-title-row">
-                <strong>Spades - Shield</strong>
-                <span class="immunity-pill hidden" id="immune-S">IMMUNE</span>
-              </div>
-              <p>Reduce this enemy's Attack by <strong>X</strong> for all future turns against it. Shields stack across
-                turns.</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-    </div>
   </main>
-
-  <!-- Help & Full Rules Modal -->
-  <div class="modal-backdrop hidden" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="help-modal-title">Regicide - Complete Rules</h2>
-        <button type="button" class="btn btn-ghost" id="btn-close-help" aria-label="Close rules">✕ Close</button>
-      </div>
-      <div class="modal-body">
-        <div class="video-callout">
-          <div>
-            <strong>Tutorials &amp; Official Guide</strong>
-            <p>Watch the how-to-play video on YouTube or open the official Regicide rules PDF.</p>
-          </div>
-          <div class="callout-actions">
-            <a href="https://www.youtube.com/watch?v=gfVkRaT9ZkY" target="_blank" rel="noopener noreferrer"
-              class="btn btn-primary">
-              ▶ Watch Video Tutorial
-            </a>
-            <a href="https://www.regicidegame.com/site_files/33132/upload_files/RegicideRulesA4.pdf" target="_blank"
-              rel="noopener noreferrer" class="btn btn-gold">
-              📄 Official Rules PDF
-            </a>
-          </div>
-        </div>
-
-        <section class="rule-section">
-          <h3>Goal of the Game</h3>
-          <p>
-            Regicide is a cooperative game for <strong>1–4 players</strong> using a standard 52-card deck plus 2 Jokers.
-            Work together to defeat all <strong>12 Royalty cards</strong> - 4 Jacks, then 4 Queens, then 4 Kings - before
-            any player is unable to survive an enemy's attack.
-          </p>
-        </section>
-
-        <section class="rule-section">
-          <h3>1. Setup</h3>
-          <ol>
-            <li>
-              <strong>Build the Castle Deck (Enemies):</strong> Separate the Jacks, Queens, and Kings. Shuffle each rank
-              separately, then stack them face down with <strong>4 Kings on the bottom</strong>, <strong>4 Queens in the
-                middle</strong>, and <strong>4 Jacks on top</strong>. Flip the top card face up - this is your first
-              enemy.
-            </li>
-            <li>
-              <strong>Build the Tavern Deck (Draw Pile):</strong> Take all Aces through 10s and add Jokers based on
-              player count (see table below). Shuffle and leave space beside it for the Discard Pile.
-            </li>
-            <li>
-              <strong>Deal Hands:</strong> Deal cards from the Tavern Deck up to each player's max hand size.
-            </li>
-          </ol>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Players</th>
-                  <th>Jokers in Tavern Deck</th>
-                  <th>Max Hand Size</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>1 (Solo)</td>
-                  <td>0 <em>(keep 2 aside as powers)</em></td>
-                  <td>8 cards</td>
-                </tr>
-                <tr>
-                  <td>2 Players</td>
-                  <td>0 Jokers</td>
-                  <td>7 cards</td>
-                </tr>
-                <tr>
-                  <td>3 Players</td>
-                  <td>1 Joker</td>
-                  <td>6 cards</td>
-                </tr>
-                <tr>
-                  <td>4 Players</td>
-                  <td>2 Jokers</td>
-                  <td>5 cards</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="rule-note">
-            <strong>Table Talk Rule:</strong> You may discuss general strategy, but you <strong>cannot</strong> reveal
-            the exact cards, numbers, or suits in your hand.
-          </p>
-        </section>
-
-        <section class="rule-section">
-          <h3>2. Card Values &amp; Enemy Stats</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Card</th>
-                  <th>Attack / Discard Value</th>
-                  <th>Enemy Stats (if Royalty)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Ace</strong></td>
-                  <td>1</td>
-                  <td>-</td>
-                </tr>
-                <tr>
-                  <td><strong>2 – 10</strong></td>
-                  <td>Face value (2–10)</td>
-                  <td>-</td>
-                </tr>
-                <tr>
-                  <td><strong>Joker</strong></td>
-                  <td>0</td>
-                  <td>-</td>
-                </tr>
-                <tr>
-                  <td><strong>Jack</strong></td>
-                  <td>10</td>
-                  <td>20 Health / 10 Attack</td>
-                </tr>
-                <tr>
-                  <td><strong>Queen</strong></td>
-                  <td>15</td>
-                  <td>30 Health / 15 Attack</td>
-                </tr>
-                <tr>
-                  <td><strong>King</strong></td>
-                  <td>20</td>
-                  <td>40 Health / 20 Attack</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="rule-section">
-          <h3>3. Turn Structure (4 Steps in Order)</h3>
-          <ol>
-            <li>
-              <strong>Play a Card (or Yield):</strong> Play a single card, a <strong>Combo</strong>, an <strong>Animal
-                Companion</strong>, or a <strong>Joker</strong> face up in front of you. <em>(Or choose to
-                <strong>Yield</strong>: skip Steps 1–3 and go straight to Step 4.)</em>
-            </li>
-            <li>
-              <strong>Activate Suit Power:</strong> Trigger the suit power of each distinct suit
-              played - <strong>unless</strong> the enemy shares that suit (enemies are immune to their own suit unless a
-              Joker cancelled immunity).
-            </li>
-            <li>
-              <strong>Deal Damage &amp; Check Defeat:</strong> Subtract your played attack value from the enemy's Health
-              (double it if <strong>Clubs ♣</strong> triggered).
-              <ul>
-                <li><strong>Overkill (Health &lt; 0):</strong> Move the enemy and all cards played against it to the
-                  Discard Pile. Flip the next Castle card and <strong>skip Step 4</strong> (you immediately take another
-                  turn!).</li>
-                <li><strong>Exact Kill (Health = 0):</strong> Place the enemy <strong>face down on top of the Tavern
-                    Deck</strong>! When drawn later, it can be played as a powerful card (worth 10, 15, or 20). Move
-                  played cards to the Discard Pile, flip the next Castle card, and <strong>skip Step 4</strong>.</li>
-              </ul>
-            </li>
-            <li>
-              <strong>Suffer Damage:</strong> If the enemy survived, discard cards from your hand whose combined values
-              are <strong>at least</strong> the enemy's remaining Attack (Base Attack minus any <strong>Spades
-                ♠</strong> shields).
-              <ul>
-                <li>If you <strong>cannot</strong> pay the full damage, <strong>all players lose immediately</strong>.
-                </li>
-                <li>If you survive, play passes clockwise.</li>
-              </ul>
-            </li>
-          </ol>
-        </section>
-
-        <section class="rule-section">
-          <h3>4. Suit Order &amp; Suit Powers</h3>
-          <p>Each triggered suit power uses <strong>X = total attack value played</strong> on your turn (before Clubs
-            doubling). Resolve in this order:</p>
-          <ol>
-            <li><strong>♥ Hearts (Heal) - Resolve First:</strong> Randomly shuffle <strong>X</strong> cards from the
-              Discard Pile and place them face down on the <strong>bottom</strong> of the Tavern Deck. <em>(Always
-                resolve Hearts before Diamonds so healed cards can be drawn!)</em></li>
-            <li><strong>♦ Diamonds (Draw):</strong> Starting with the active player and going clockwise, each player
-              draws 1 card in turn until <strong>X</strong> cards are drawn, everyone is at max hand size, or the Tavern
-              Deck is empty.</li>
-            <li><strong>♣ Clubs (Double Damage):</strong> Your total damage dealt in Step 3 is <strong>doubled
-                (2×)</strong>.</li>
-            <li><strong>♠ Spades (Shield):</strong> Reduce this enemy's Attack by <strong>X</strong> for all future
-              turns against it. Shields stack across turns.</li>
-          </ol>
-        </section>
-
-        <section class="rule-section">
-          <h3>5. Special Plays</h3>
-          <ul>
-            <li><strong>Combos (Sets):</strong> Play <strong>2, 3, or 4 cards of the same rank</strong> together if
-              their combined value is <strong>10 or less</strong> (only 2s, 3s, 4s, or 5s). Add their values together
-              for total attack, and trigger each distinct suit power present using that combined total (unless immune).
-            </li>
-            <li><strong>Animal Companions (Aces):</strong> An Ace (value 1) may be played alone or paired with
-              <strong>any one other card</strong> (including a Jack, Queen, King, or another Ace). Add their values
-              together and trigger both suit powers (if not immune).
-            </li>
-            <li><strong>Jokers (2–4 Players):</strong> Playing a Joker has 0 attack, cancels the current enemy's
-              <strong>suit immunity</strong> (all suits now work against it), and lets you <strong>choose who takes the
-                next turn</strong>. Skip Steps 2, 3, and 4.
-            </li>
-            <li><strong>Yielding:</strong> Skip Steps 1–3 and go straight to Step 4 to absorb damage. You
-              <strong>cannot</strong> yield if every other player yielded on their previous turn.
-            </li>
-          </ul>
-        </section>
-
-        <section class="rule-section">
-          <h3>6. Solo Mode (1 Player)</h3>
-          <ul>
-            <li>Max hand size is <strong>8 cards</strong>.</li>
-            <li>Set the <strong>2 Jokers</strong> aside next to the deck. Before playing cards on your turn, you may
-              flip a Joker to <strong>discard your entire hand and draw 8 new cards</strong>. This can be used twice per
-              game and does <strong>not</strong> end your turn.</li>
-            <li>You <strong>cannot</strong> yield two turns in a row.</li>
-          </ul>
-        </section>
-
-        <section class="rule-section">
-          <h3>7. Winning &amp; Losing</h3>
-          <ul>
-            <li><strong>Win:</strong> Defeat all 4 Kings.</li>
-            <li><strong>Lose:</strong> Any player cannot discard enough value in Step 4 to survive an enemy's attack (or
-              has no legal play and cannot yield).</li>
-          </ul>
-        </section>
-      </div>
-    </div>
-  </div>
-
-  <!-- Win Screen Modal -->
-  <div class="modal-backdrop hidden" id="win-modal" role="dialog" aria-modal="true" aria-labelledby="win-modal-title">
-    <div class="modal-content win-modal-content">
-      <div class="win-body">
-        <div class="win-crown" aria-hidden="true">♛</div>
-        <h2 id="win-modal-title">Victory!</h2>
-        <p class="win-subtitle">All 12 Royalty cards have been defeated. The Castle has fallen!</p>
-        <div class="win-stats" id="win-stats"></div>
-        <div class="win-actions">
-          <button type="button" class="btn btn-gold" id="btn-win-new-game">↺ Play Again</button>
-          <button type="button" class="btn btn-ghost" id="btn-win-close">View Board</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="app.js"></script>
 </body>
 
 </html>

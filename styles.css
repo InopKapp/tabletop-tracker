@@ -76,11 +76,13 @@ body {
   gap: 0.75rem;
 }
 
-.brand-crown {
-  font-size: 1.75rem;
-  color: var(--gold);
-  line-height: 1;
-  text-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  flex-shrink: 0;
 }
 
 .topbar h1 {
