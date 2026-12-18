@@ -202,7 +202,7 @@
 
     enemyTitleEl.textContent = `${enemy.rankLabel} of ${enemy.suitName}`;
     const immunityText = enemy.immunityCancelled
-      ? "Immunity Cancelled (Joker)"
+      ? "Immunity Cancelled"
       : `Immune to ${enemy.suitName} (${enemy.suitSymbol})`;
     enemyMetaEl.textContent = `Base: ${enemy.maxHp} HP · ${enemy.baseAtk} ATK · ${immunityText}`;
 
