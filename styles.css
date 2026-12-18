@@ -770,6 +770,12 @@ body {
   color: var(--muted);
 }
 
+.callout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .rule-section h3 {
   margin: 0 0 0.5rem;
   font-size: 1rem;
