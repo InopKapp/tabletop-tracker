@@ -198,8 +198,8 @@
     }
 
     // Draft Stepper Displays
-    dmgDraftValEl.textContent = `-${state.dmgDraft}`;
-    potionDraftValEl.textContent = `+${state.potionDraft}`;
+    dmgDraftValEl.textContent = `${state.dmgDraft}`;
+    potionDraftValEl.textContent = `${state.potionDraft}`;
     weaponDraftValEl.textContent = `${state.weaponDraft}`;
 
     btnAddDamage.disabled = isGameEnded || queueFull;

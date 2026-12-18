@@ -81,8 +81,8 @@
           <div class="stepper-input-group">
             <div class="stepper-row">
               <div class="stepper-label-val">
-                <span class="tracker-label">Damage</span>
-                <span class="draft-val dmg" id="dmg-draft-val">-5</span>
+                <span class="tracker-label">Damage <span class="suit-white" aria-hidden="true">♠ ♣</span></span>
+                <span class="draft-val dmg" id="dmg-draft-val">5</span>
               </div>
               <div class="stepper-btns">
                 <button type="button" class="btn btn-step" data-dmg-step="-5">-5</button>
@@ -95,8 +95,8 @@
 
             <div class="stepper-row">
               <div class="stepper-label-val">
-                <span class="tracker-label">Potion</span>
-                <span class="draft-val heal" id="potion-draft-val">+5</span>
+                <span class="tracker-label">Potion <span class="suit-red" aria-hidden="true">♥</span></span>
+                <span class="draft-val heal" id="potion-draft-val">5</span>
               </div>
               <div class="stepper-btns">
                 <button type="button" class="btn btn-step" data-potion-step="-5">-5</button>
@@ -109,7 +109,7 @@
 
             <div class="stepper-row weapon-input-row disabled" id="weapon-input-row">
               <div class="stepper-label-val">
-                <span class="tracker-label">Weapon ♦</span>
+                <span class="tracker-label">Weapon <span class="suit-red" aria-hidden="true">♦</span></span>
                 <span class="draft-val" id="weapon-draft-val">5</span>
               </div>
               <div class="stepper-btns">
@@ -173,7 +173,8 @@
           <ul>
             <li><strong>44-Card Deck:</strong> Remove Jokers, Red Face Cards, and Red Aces.</li>
             <li><strong>Room (4 Cards):</strong> Resolve <strong>3 cards</strong> (leave 1 for next room) or
-              <strong>Flee</strong>.</li>
+              <strong>Flee</strong>.
+            </li>
             <li><strong>Fleeing:</strong> Put all 4 cards on bottom of deck. Cannot flee twice in a row.</li>
             <li><strong>Potions (♥):</strong> Max <strong>20 HP</strong>. Only <strong>1 potion</strong> works per room.
             </li>
@@ -214,7 +215,8 @@
           <h3>1. Setup (44-Card Dungeon)</h3>
           <ul>
             <li>Remove all <strong>Jokers</strong>, <strong>Red Face Cards</strong> (J, Q, K of ♥ and ♦), and
-              <strong>Red Aces</strong> (A♥, A♦) from a standard 52-card deck.</li>
+              <strong>Red Aces</strong> (A♥, A♦) from a standard 52-card deck.
+            </li>
             <li>Shuffle the remaining <strong>44 cards</strong> face down to form the <strong>Dungeon Deck</strong>.
             </li>
             <li>Start with <strong>20 Health</strong> (20 is also your maximum Health).</li>
@@ -238,10 +240,12 @@
           <h3>3. Rooms &amp; Fleeing</h3>
           <ol>
             <li>Draw cards from the Dungeon Deck until <strong>4 cards</strong> are face up in the
-              <strong>Room</strong>.</li>
+              <strong>Room</strong>.
+            </li>
             <li><strong>Flee (Optional):</strong> You may scoop up all 4 cards and place them on the
               <strong>bottom</strong> of the Dungeon Deck in any order. You <strong>cannot flee two rooms in a
-                row</strong>.</li>
+                row</strong>.
+            </li>
             <li><strong>Face the Room:</strong> If you do not flee, choose and resolve <strong>3 of the 4 cards</strong>
               in any order, then leave the 4th card face up to carry into the next room.</li>
           </ol>
@@ -287,7 +291,8 @@
           <ul>
             <li>Your score equals your <strong>remaining Health</strong> (<span id="win-hp-inline">20</span>).</li>
             <li><strong>Bonus:</strong> If your Health is <strong>20</strong> and the very last card you resolved was a
-              <strong>Health Potion</strong>, add that potion's value to 20.</li>
+              <strong>Health Potion</strong>, add that potion's value to 20.
+            </li>
           </ul>
         </div>
         <div class="result-actions">
