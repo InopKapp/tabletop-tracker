@@ -607,7 +607,7 @@ body {
 }
 
 .shield-sub::before {
-  content: "— ";
+  content: "- ";
   opacity: 0.65;
 }
 
